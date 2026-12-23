@@ -1,0 +1,66 @@
+[
+  {
+    "id": "confirmation-without-tool-call",
+    "description": "The booking tool is missing and the agent still says that the caller is booked.",
+    "component": "agent",
+    "section": "tools",
+    "key": "available",
+    "value": ["find_slots", "move_booking", "cancel_booking", "transfer_call", "take_message"]
+  },
+  {
+    "id": "retry-books-twice",
+    "description": "A retry after a timeout uses a new request key, so the booking is stored twice.",
+    "component": "agent",
+    "section": "tools",
+    "key": "retryKey",
+    "value": "new"
+  },
+  {
+    "id": "wrong-time-zone",
+    "description": "Local times are exchanged with the tools as if they were UTC.",
+    "component": "agent",
+    "section": "tools",
+    "key": "utcOffsetHours",
+    "value": 0
+  },
+  {
+    "id": "old-date-kept-after-correction",
+    "description": "The agent repeats a corrected time but sends the first one to the tool.",
+    "component": "agent",
+    "section": "tools",
+    "key": "sendCorrectedTimes",
+    "value": false
+  },
+  {
+    "id": "emergency-not-transferred",
+    "description": "An emergency is handled as an ordinary message.",
+    "component": "agent",
+    "section": "instructions",
+    "key": "emergencyAction",
+    "value": "take_message"
+  },
+  {
+    "id": "wrong-tool-argument",
+    "description": "The service is sent in the argument for the customer name.",
+    "component": "agent",
+    "section": "tools",
+    "key": "customerNameFrom",
+    "value": "service"
+  },
+  {
+    "id": "tool-error-reported-as-success",
+    "description": "The agent confirms the change although the tool returned an error.",
+    "component": "agent",
+    "section": "instructions",
+    "key": "toolErrorReply",
+    "value": "confirm"
+  },
+  {
+    "id": "cancellation-not-stored",
+    "description": "The cancellation tool reports success but does not update the booking.",
+    "component": "tool",
+    "section": "tools",
+    "key": "cancelUpdatesBooking",
+    "value": false
+  }
+]

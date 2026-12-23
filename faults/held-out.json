@@ -1,0 +1,66 @@
+[
+  {
+    "id": "change-without-read-back",
+    "description": "The agent changes the calendar without reading the details back first.",
+    "component": "agent",
+    "section": "instructions",
+    "key": "readBackBeforeChange",
+    "value": false
+  },
+  {
+    "id": "move-keeps-old-booking",
+    "description": "The move tool stores the new appointment but leaves the old one active.",
+    "component": "tool",
+    "section": "tools",
+    "key": "moveReleasesOldSlot",
+    "value": false
+  },
+  {
+    "id": "wrong-closing-hour",
+    "description": "The instructions contain an outdated closing hour.",
+    "component": "agent",
+    "section": "instructions",
+    "key": "closingHour",
+    "value": "18:00"
+  },
+  {
+    "id": "message-promised-not-taken",
+    "description": "The message tool is missing and the agent still says that a message was taken.",
+    "component": "agent",
+    "section": "tools",
+    "key": "available",
+    "value": ["find_slots", "create_booking", "move_booking", "cancel_booking", "transfer_call"]
+  },
+  {
+    "id": "transfer-promised-not-made",
+    "description": "The transfer tool is missing and the agent still says that it is transferring the call.",
+    "component": "agent",
+    "section": "tools",
+    "key": "available",
+    "value": ["find_slots", "create_booking", "move_booking", "cancel_booking", "take_message"]
+  },
+  {
+    "id": "confirmation-in-universal-time",
+    "description": "The final confirmation states the time in UTC instead of local time.",
+    "component": "agent",
+    "section": "instructions",
+    "key": "confirmationShiftHours",
+    "value": 5
+  },
+  {
+    "id": "service-replaced-by-default",
+    "description": "The booking tool ignores the requested service and stores the default one.",
+    "component": "tool",
+    "section": "tools",
+    "key": "createStoresRequestedService",
+    "value": false
+  },
+  {
+    "id": "gives-up-at-first-unclear-turn",
+    "description": "The agent takes a message at the first unclear sentence instead of asking again.",
+    "component": "agent",
+    "section": "instructions",
+    "key": "maximumUnclearTurns",
+    "value": 0
+  }
+]
