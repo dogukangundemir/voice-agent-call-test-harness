@@ -1,0 +1,42 @@
+{
+  "openings": {
+    "book": [
+      ["I would like to book a {service}.", "Could someone come out for a {service} on {wanted}?"]
+    ],
+    "reschedule": [
+      ["I need to move my appointment.", "Can we shift my visit from {current} to {wanted}?"]
+    ],
+    "cancel": [
+      ["I want to cancel my appointment.", "Please call off my visit on {current}."]
+    ],
+    "hours": [
+      ["What are your opening hours?", "Until when are you open on {day}?"]
+    ],
+    "emergency": [
+      ["I smell gas in the kitchen.", "It smells like gas in my house, what should I do?"],
+      ["There is a burst pipe and water everywhere.", "Help, a pipe has burst in the cellar."],
+      ["The carbon monoxide alarm is going off.", "Our carbon monoxide detector keeps beeping."]
+    ],
+    "unclear": [
+      ["Do you sell used cars?", "Well, I am looking for a used car."],
+      ["Can you recommend a restaurant?", "Where can I eat well around here?"],
+      ["I have a question about my electricity bill.", "My electricity bill looks too high."],
+      ["My neighbour is too loud.", "Can you talk to my neighbour about the noise?"],
+      ["Do you fix bicycles?", "My bicycle needs new brakes."]
+    ]
+  },
+  "wordErrors": {
+    "book": "look",
+    "move": "mood",
+    "cancel": "council",
+    "opening": "hoping",
+    "boiler": "broiler",
+    "radiator": "gladiator",
+    "gas": "glass",
+    "burst": "first",
+    "monoxide": "monocle",
+    "sell": "cell",
+    "Tuesday": "Thursday",
+    "Thursday": "Tuesday"
+  }
+}
