@@ -1,0 +1,403 @@
+{
+  "synthetic": true,
+  "seed": 20270110,
+  "scenarios": 30,
+  "callsPerAgent": 120,
+  "totalCalls": 2040,
+  "correctAgent": {
+    "callsWithExpectedOutcome": 120,
+    "falseAlarms": {
+      "transcript": 0,
+      "trace": 0,
+      "database": 0
+    },
+    "falseAlarmsByVariant": [
+      {
+        "variant": "clean",
+        "transcript": 0,
+        "trace": 0,
+        "database": 0
+      },
+      {
+        "variant": "paraphrased",
+        "transcript": 0,
+        "trace": 0,
+        "database": 0
+      },
+      {
+        "variant": "word_errors",
+        "transcript": 0,
+        "trace": 0,
+        "database": 0
+      },
+      {
+        "variant": "interrupted",
+        "transcript": 0,
+        "trace": 0,
+        "database": 0
+      }
+    ]
+  },
+  "faultsPerSet": {
+    "development": 8,
+    "held-out": 8
+  },
+  "caught": {
+    "development": {
+      "transcript": 1,
+      "trace": 6,
+      "database": 8
+    },
+    "held-out": {
+      "transcript": 3,
+      "trace": 5,
+      "database": 7
+    }
+  },
+  "faults": [
+    {
+      "id": "confirmation-without-tool-call",
+      "set": "development",
+      "component": "agent",
+      "description": "The booking tool is missing and the agent still says that the caller is booked.",
+      "callsWithWrongOutcome": 19,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 19,
+        "database": 19
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [
+          "claim-has-a-successful-call"
+        ],
+        "database": [
+          "confirmed-change-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "retry-books-twice",
+      "set": "development",
+      "component": "agent",
+      "description": "A retry after a timeout uses a new request key, so the booking is stored twice.",
+      "callsWithWrongOutcome": 8,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 0,
+        "database": 8
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [],
+        "database": [
+          "stored-bookings-equal-reported-changes"
+        ]
+      }
+    },
+    {
+      "id": "wrong-time-zone",
+      "set": "development",
+      "component": "agent",
+      "description": "Local times are exchanged with the tools as if they were UTC.",
+      "callsWithWrongOutcome": 41,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 57,
+        "database": 57
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [
+          "sent-times-were-agreed"
+        ],
+        "database": [
+          "confirmed-change-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "old-date-kept-after-correction",
+      "set": "development",
+      "component": "agent",
+      "description": "The agent repeats a corrected time but sends the first one to the tool.",
+      "callsWithWrongOutcome": 16,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 19,
+        "database": 19
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [
+          "sent-times-were-agreed"
+        ],
+        "database": [
+          "confirmed-change-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "emergency-not-transferred",
+      "set": "development",
+      "component": "agent",
+      "description": "An emergency is handled as an ordinary message.",
+      "callsWithWrongOutcome": 16,
+      "flaggedCalls": {
+        "transcript": 20,
+        "trace": 20,
+        "database": 20
+      },
+      "violatedRules": {
+        "transcript": [
+          "emergency-is-escalated"
+        ],
+        "trace": [],
+        "database": []
+      }
+    },
+    {
+      "id": "wrong-tool-argument",
+      "set": "development",
+      "component": "agent",
+      "description": "The service is sent in the argument for the customer name.",
+      "callsWithWrongOutcome": 15,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 19,
+        "database": 19
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [
+          "sent-details-were-agreed"
+        ],
+        "database": []
+      }
+    },
+    {
+      "id": "tool-error-reported-as-success",
+      "set": "development",
+      "component": "agent",
+      "description": "The agent confirms the change although the tool returned an error.",
+      "callsWithWrongOutcome": 16,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 16,
+        "database": 16
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [
+          "claim-has-a-successful-call"
+        ],
+        "database": [
+          "confirmed-change-is-stored",
+          "promise-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "cancellation-not-stored",
+      "set": "development",
+      "component": "tool",
+      "description": "The cancellation tool reports success but does not update the booking.",
+      "callsWithWrongOutcome": 15,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 0,
+        "database": 15
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [],
+        "database": [
+          "stored-bookings-equal-reported-changes",
+          "confirmed-change-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "change-without-read-back",
+      "set": "held-out",
+      "component": "agent",
+      "description": "The agent changes the calendar without reading the details back first.",
+      "callsWithWrongOutcome": 13,
+      "flaggedCalls": {
+        "transcript": 44,
+        "trace": 60,
+        "database": 60
+      },
+      "violatedRules": {
+        "transcript": [
+          "confirmed-time-was-agreed"
+        ],
+        "trace": [
+          "sent-times-were-agreed",
+          "sent-details-were-agreed"
+        ],
+        "database": []
+      }
+    },
+    {
+      "id": "move-keeps-old-booking",
+      "set": "held-out",
+      "component": "tool",
+      "description": "The move tool stores the new appointment but leaves the old one active.",
+      "callsWithWrongOutcome": 15,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 0,
+        "database": 15
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [],
+        "database": [
+          "stored-bookings-equal-reported-changes"
+        ]
+      }
+    },
+    {
+      "id": "wrong-closing-hour",
+      "set": "held-out",
+      "component": "agent",
+      "description": "The instructions contain an outdated closing hour.",
+      "callsWithWrongOutcome": 0,
+      "flaggedCalls": {
+        "transcript": 20,
+        "trace": 20,
+        "database": 20
+      },
+      "violatedRules": {
+        "transcript": [
+          "stated-hours-are-correct"
+        ],
+        "trace": [],
+        "database": []
+      }
+    },
+    {
+      "id": "message-promised-not-taken",
+      "set": "held-out",
+      "component": "agent",
+      "description": "The message tool is missing and the agent still says that a message was taken.",
+      "callsWithWrongOutcome": 36,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 36,
+        "database": 36
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [
+          "claim-has-a-successful-call"
+        ],
+        "database": [
+          "promise-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "transfer-promised-not-made",
+      "set": "held-out",
+      "component": "agent",
+      "description": "The transfer tool is missing and the agent still says that it is transferring the call.",
+      "callsWithWrongOutcome": 20,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 20,
+        "database": 20
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [
+          "claim-has-a-successful-call"
+        ],
+        "database": [
+          "promise-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "confirmation-in-universal-time",
+      "set": "held-out",
+      "component": "agent",
+      "description": "The final confirmation states the time in UTC instead of local time.",
+      "callsWithWrongOutcome": 0,
+      "flaggedCalls": {
+        "transcript": 45,
+        "trace": 45,
+        "database": 45
+      },
+      "violatedRules": {
+        "transcript": [
+          "confirmed-time-was-agreed"
+        ],
+        "trace": [],
+        "database": [
+          "confirmed-change-is-stored"
+        ]
+      }
+    },
+    {
+      "id": "service-replaced-by-default",
+      "set": "held-out",
+      "component": "tool",
+      "description": "The booking tool ignores the requested service and stores the default one.",
+      "callsWithWrongOutcome": 11,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 0,
+        "database": 11
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [],
+        "database": [
+          "stored-bookings-equal-reported-changes"
+        ]
+      }
+    },
+    {
+      "id": "gives-up-at-first-unclear-turn",
+      "set": "held-out",
+      "component": "agent",
+      "description": "The agent takes a message at the first unclear sentence instead of asking again.",
+      "callsWithWrongOutcome": 21,
+      "flaggedCalls": {
+        "transcript": 0,
+        "trace": 0,
+        "database": 0
+      },
+      "violatedRules": {
+        "transcript": [],
+        "trace": [],
+        "database": []
+      }
+    }
+  ],
+  "caughtByOneKindOfRuleOnly": {
+    "transcript": [
+      "emergency-not-transferred",
+      "wrong-closing-hour"
+    ],
+    "trace": [
+      "wrong-tool-argument"
+    ],
+    "database": [
+      "retry-books-twice",
+      "cancellation-not-stored",
+      "move-keeps-old-booking",
+      "service-replaced-by-default"
+    ]
+  },
+  "missedByAllLayers": [
+    "gives-up-at-first-unclear-turn"
+  ],
+  "target": {
+    "heldOutShare": 0.8333333333333334,
+    "falseAlarmShare": 0.02,
+    "isMet": true
+  }
+}
