@@ -74,7 +74,4 @@ The demonstration writes `results/`. The same seed gives the same report, byte f
 - An agent with free wording would need a more tolerant reader of the transcript.
 - The agent, the caller and the rules share one function that reads times from text. An
   error in that function could stay unnoticed.
-- This is a reduced build of a larger plan. The call viewer and its API are not built.
-- The code is larger than planned: 1,162 lines of TypeScript, of which 224 are tests,
-  against a limit of about 900.
 - One author chose the 16 faults. The rates are not estimates for faults in production.
