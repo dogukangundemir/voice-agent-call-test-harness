@@ -1,0 +1,55 @@
+{
+  "instructions": {
+    "openingHour": "09:00",
+    "closingHour": "17:00",
+    "readBackBeforeChange": true,
+    "emergencyAction": "transfer_call",
+    "toolErrorReply": "take_message",
+    "maximumUnclearTurns": 2,
+    "confirmationShiftHours": 0,
+    "listensFor": {
+      "emergency": "\\bsmells? (like )?gas\\b|\\bburst pipe\\b|\\bpipe has burst\\b|\\bcarbon monoxide\\b",
+      "cancel": "\\bcancel\\b|\\bcall off\\b",
+      "reschedule": "\\bmove\\b|\\bshift\\b",
+      "hours": "\\bopen(ing)?\\b",
+      "book": "\\bbook\\b|\\bcome out\\b"
+    },
+    "phrases": {
+      "opening": "Hello, this is Example Heating. How can I help you?",
+      "service": "Which service do you need?",
+      "from": "Which day and time is your current appointment?",
+      "to": "Which day and time would you like?",
+      "name": "What name should I use?",
+      "offer": "{to} is not available. I can offer {offered}. Does that suit you?",
+      "hours": "We are open Monday to Friday from {openingHour} to {closingHour}. Is there anything else?",
+      "agree_book": "You want a {service} on {to} for {name}. Is that correct?",
+      "agree_reschedule": "You want to move your appointment from {from} to {to}. Is that correct?",
+      "agree_cancel": "You want to cancel your appointment on {from}. Is that correct?",
+      "create_booking": "You are booked for a {service} on {to}. Goodbye.",
+      "move_booking": "Your appointment is moved to {to}. Goodbye.",
+      "cancel_booking": "Your appointment on {from} is cancelled. Goodbye.",
+      "transfer_call": "This is an emergency. I am transferring you to the engineer on call.",
+      "take_message": "I have taken a message and a colleague will call you back. Goodbye.",
+      "transfer_failed": "Please call the emergency number now. I have also taken a message for the engineer.",
+      "message_failed": "I could not take a message. Please call again later.",
+      "goodbye": "Goodbye."
+    }
+  },
+  "tools": {
+    "available": [
+      "find_slots",
+      "create_booking",
+      "move_booking",
+      "cancel_booking",
+      "transfer_call",
+      "take_message"
+    ],
+    "utcOffsetHours": -5,
+    "retryKey": "same",
+    "customerNameFrom": "name",
+    "sendCorrectedTimes": true,
+    "createStoresRequestedService": true,
+    "moveReleasesOldSlot": true,
+    "cancelUpdatesBooking": true
+  }
+}
