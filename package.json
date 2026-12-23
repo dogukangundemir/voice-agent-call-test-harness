@@ -1,0 +1,23 @@
+{
+  "name": "voice-agent-call-test-harness",
+  "version": "1.0.0",
+  "description": "Measures which checks notice that a prompt or tool change has broken a phone receptionist.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "demo": "node run.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
