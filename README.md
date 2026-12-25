@@ -6,7 +6,8 @@ which checks notice: reading the transcript, also checking the tool calls, or al
 checking the database after the call.
 
 All calls, callers, businesses and phone numbers are synthetic. No real call is
-placed, no audio is used, and no language model is called.
+placed and no audio is used. The results below come from a rule-based agent; a language
+model can take its place (see [Language model agent](#language-model-agent)).
 
 ## Results
 
@@ -65,13 +66,31 @@ npm run demo
 
 The demonstration writes `results/`. The same seed gives the same report, byte for byte.
 
+## Language model agent
+
+`src/llm-agent.ts` lets a language model run the receptionist. It works with any server that
+offers an OpenAI-compatible `/chat/completions` endpoint with tool calls, hosted or local.
+The caller, the tools, the database and the checks stay the same.
+
+```
+export LLM_BASE_URL=http://localhost:11434/v1
+export LLM_MODEL=<model name>
+export LLM_API_KEY=<key>        # only if the server needs one
+npm run demo:llm                # 6 calls; add "-- --all" for 30
+```
+
+The variables can also stand in a `.env` file, which git ignores. The command prints each
+conversation, its tool calls, the violated rules and whether the end state is the expected
+one. It does not change `results/`. No measurements with a language model are published here yet.
+
 ## Limits
 
-- The agent is a rule-based program. The results say nothing about how often a real
+- The measured agent is a rule-based program. The results say nothing about how often a real
   language model makes these errors.
 - Telephony, speech recognition and speech synthesis are not covered. Word errors are
   simulated by replacing words in the text.
-- An agent with free wording would need a more tolerant reader of the transcript.
+- The caller and the transcript rules expect fixed sentences. The language model is told to
+  use them; if it words a sentence freely, a call can fail for that reason alone.
 - The agent, the caller and the rules share one function that reads times from text. An
   error in that function could stay unnoticed.
 - One author chose the 16 faults. The rates are not estimates for faults in production.

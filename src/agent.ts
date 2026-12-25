@@ -10,7 +10,7 @@ export type AgentEvent =
 export type AgentAction =
   | { type: 'say'; text: string } | { type: 'call_tool'; call: ToolCall } | { type: 'end_call' };
 export interface Agent {
-  next(event: AgentEvent): AgentAction;
+  next(event: AgentEvent): AgentAction | Promise<AgentAction>;
 }
 type Step = 'opening' | 'service' | 'from' | 'to' | 'name' | 'offer' | 'hours' | 'agreement' | 'closing';
 

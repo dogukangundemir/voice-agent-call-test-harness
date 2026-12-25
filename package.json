@@ -11,7 +11,8 @@
   "scripts": {
     "test": "node --test",
     "typecheck": "tsc --noEmit",
-    "demo": "node run.ts"
+    "demo": "node run.ts",
+    "demo:llm": "node --env-file-if-exists=.env run-llm.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.0"

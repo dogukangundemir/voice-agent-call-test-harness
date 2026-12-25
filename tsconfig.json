@@ -17,5 +17,5 @@
     "noUnusedParameters": true,
     "skipLibCheck": true
   },
-  "include": ["run.ts", "src", "tests"]
+  "include": ["run.ts", "run-llm.ts", "src", "tests"]
 }

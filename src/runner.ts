@@ -1,5 +1,5 @@
 import type { PGlite } from '@electric-sql/pglite';
-import { type AgentEvent, PolicyAgent } from './agent.ts';
+import { type Agent, type AgentEvent, PolicyAgent } from './agent.ts';
 import { Caller } from './caller.ts';
 import { type Failures, LAYERS, type Layer, RULE_NAMES, checkCall, layerFails } from './checks.ts';
 import { openDatabase, readState, resetDatabase } from './database.ts';
@@ -39,10 +39,10 @@ export function applyFault(fault: Fault): Settings {
 
 export async function simulateCall(
   database: PGlite, settings: Settings, scenario: Scenario, variant: Variant, seed: number,
+  agent: Agent = new PolicyAgent(settings),
 ): Promise<CallRecord> {
   await resetDatabase(database, scenario.existing);
   const before = await readState(database);
-  const agent = new PolicyAgent(settings);
   const caller = new Caller(scenario, variant, seed);
   const runTool = createToolRunner(database, settings.tools, scenario.toolFailure);
   const callId = `${scenario.id}-${variant}`;
@@ -56,7 +56,7 @@ export async function simulateCall(
 
   let event: AgentEvent = { type: 'call_started', callId, callerPhone: scenario.phone };
   for (let count = 0; count < MAXIMUM_ACTIONS; count += 1) {
-    const action = agent.next(event);
+    const action = await agent.next(event);
     if (action.type === 'end_call') break;
     if (action.type === 'call_tool') {
       const result = await runTool(action.call);
